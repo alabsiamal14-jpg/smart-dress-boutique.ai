@@ -1,0 +1,22 @@
+import { getAdminLocale } from "@/lib/auth";
+import { isLocalAdmin } from "@/lib/local-admin-auth";
+import { redirect } from "next/navigation";
+import { LocalProductForm } from "@/components/admin/local-product-form";
+import { t } from "@/lib/i18n";
+import { targetStore } from "@/lib/local-products";
+
+export const dynamic = "force-dynamic";
+
+export default async function NewLocalProductPage() {
+  if (!(await isLocalAdmin())) redirect("/admin/login");
+  const locale = await getAdminLocale();
+  const store = targetStore();
+  return (
+    <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+      <h1 className="font-display text-2xl font-bold text-ink">{t(locale, "lapNew")}</h1>
+      <div className="mt-6">
+        <LocalProductForm locale={locale} store={store} />
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Smart Dress Boutique | منصة المتاجر",
+  "description": "منصة متعددة التجار: كل متجر بهويته وأسعاره وطلباته وبياناته المنفصلة. A multi-tenant storefront platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
